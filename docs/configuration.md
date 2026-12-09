@@ -4,10 +4,14 @@
 
 The TLS collector connects to public endpoints and does not require authentication.
 
+`endpoints` is required. List at least one endpoint under `config`, or the run
+stops with `endpoints is required`. The collector does no discovery, so list
+every host you want checked.
+
 ```yaml
 collectors:
   tls:
-    source: locktivity/epack-collector-tls@^0.2
+    source: locktivity/epack-collector-tls@^0.3
     config:
       endpoints:
         - app.example.com

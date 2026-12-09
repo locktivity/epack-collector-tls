@@ -9,7 +9,7 @@ stream: myorg/tls-posture
 
 collectors:
   tls:
-    source: locktivity/epack-collector-tls@^0.2
+    source: locktivity/epack-collector-tls@^0.3
     config:
       endpoints:
         - app.example.com
@@ -28,7 +28,7 @@ stream: myorg/tls-posture
 
 collectors:
   tls:
-    source: locktivity/epack-collector-tls@^0.2
+    source: locktivity/epack-collector-tls@^0.3
     config:
       endpoints:
         - app.example.com           # Primary web app
@@ -246,5 +246,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: evidence-pack
-          path: "*.pack"
+          path: packs/*.epack
 ```
