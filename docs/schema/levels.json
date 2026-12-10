@@ -1,0 +1,17 @@
+{
+  "trust": {
+    "question": "Do they pass?",
+    "summary": "For each configured endpoint, whether a TLS 1.2+ handshake completes, the negotiated version and cipher suite, support for TLS 1.0 through 1.3, and the leaf certificate's expiry, chain trust, and hostname match. Summary counts and percentages cover all configured endpoints.",
+    "access": []
+  },
+  "audit": {
+    "question": "Where is the gap?",
+    "summary": "The same as trust.",
+    "access": []
+  },
+  "internal": {
+    "question": "Who or what specifically?",
+    "summary": "The same as trust.",
+    "access": []
+  }
+}
