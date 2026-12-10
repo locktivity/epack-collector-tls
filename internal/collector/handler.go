@@ -16,6 +16,7 @@ func Spec(version, commit string) componentsdk.CollectorSpec {
 		Description: "Collects public TLS certificate and protocol posture",
 		Methods:     schema.Methods(),
 		TraceMap:    schema.TraceMap,
+		Levels:      schema.Levels,
 		Writes:      []string{SchemaID},
 		Timeout:     30 * time.Minute,
 	}

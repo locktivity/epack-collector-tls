@@ -53,12 +53,23 @@ func kitConfig() map[string]any {
 
 // kitIgnore keeps error text and issue lists out of the value comparison:
 // they describe what failed, so a fault changes them by design.
-func kitIgnore() map[string][]string {
-	pointers := []string{"/diagnostics"}
+func kitIgnore() []collectortest.Waiver {
+	subjects := []string{ArtifactPath + " /diagnostics"}
 	for i := range kitAddresses {
-		pointers = append(pointers, fmt.Sprintf("/endpoints/%d/errors", i), fmt.Sprintf("/endpoints/%d/assessment/issues", i))
+		subjects = append(subjects,
+			fmt.Sprintf("%s /endpoints/%d/errors", ArtifactPath, i),
+			fmt.Sprintf("%s /endpoints/%d/assessment/issues", ArtifactPath, i))
 	}
-	return map[string][]string{ArtifactPath: pointers}
+	waivers := make([]collectortest.Waiver, 0, len(subjects))
+	for _, subject := range subjects {
+		waivers = append(waivers, collectortest.Waiver{
+			Check:   collectortest.WaiveIgnore,
+			Subject: subject,
+			Reason:  "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+			Expires: "2027-12-10",
+		})
+	}
+	return waivers
 }
 
 func kitClean() collectortest.Scenario {
@@ -251,7 +262,7 @@ func TestCollectorKit(t *testing.T) {
 			Positions: []string{collectortest.PositionAll},
 			Expect:    kitAllRefused(),
 		}},
-		Ignore:        kitIgnore(),
+		Waivers:       kitIgnore(),
 		Operations:    []string{handshakeOperation, "tls.probe.tls10", "tls.probe.tls11", "tls.probe.tls12", "tls.probe.tls13"},
 		GapOperations: true,
 	})

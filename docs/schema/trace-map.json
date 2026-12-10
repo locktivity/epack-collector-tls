@@ -183,19 +183,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:29"
+            "line": "internal/collector/handler.go:30"
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:32"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/handler.go:40"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
             "line": "internal/collector/handler.go:41"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/handler.go:42"
           },
           {
             "role": "helper",
@@ -306,19 +306,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:29"
+            "line": "internal/collector/handler.go:30"
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:32"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/handler.go:40"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
             "line": "internal/collector/handler.go:41"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/handler.go:42"
           },
           {
             "role": "helper",
@@ -417,19 +417,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:29"
+            "line": "internal/collector/handler.go:30"
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:32"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/handler.go:40"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
             "line": "internal/collector/handler.go:41"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/handler.go:42"
           },
           {
             "role": "helper",
@@ -536,19 +536,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:29"
+            "line": "internal/collector/handler.go:30"
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:32"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/handler.go:40"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
             "line": "internal/collector/handler.go:41"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/handler.go:42"
           },
           {
             "role": "helper",
@@ -1101,19 +1101,19 @@
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:29"
+            "line": "internal/collector/handler.go:30"
           },
           {
             "role": "condition",
-            "line": "internal/collector/handler.go:32"
-          },
-          {
-            "role": "input",
-            "line": "internal/collector/handler.go:40"
+            "line": "internal/collector/handler.go:33"
           },
           {
             "role": "input",
             "line": "internal/collector/handler.go:41"
+          },
+          {
+            "role": "input",
+            "line": "internal/collector/handler.go:42"
           },
           {
             "role": "input",
@@ -2203,10 +2203,10 @@
     "internal/collector/endpoint.go:15": "\tif port \u003c 1 || port \u003e 65535 {",
     "internal/collector/endpoint.go:18": "\tif !validHost(host) {",
     "internal/collector/endpoint.go:21": "\treturn Endpoint{Host: host, Port: port}, nil",
-    "internal/collector/handler.go:29": "\tif err != nil {",
-    "internal/collector/handler.go:32": "\tif len(endpoints) == 0 {",
-    "internal/collector/handler.go:40": "\t\tRootCAs:    dialer.RootCAs(),",
-    "internal/collector/handler.go:41": "\t\tNow:        func() time.Time { return componentsdk.Now(ctx) },",
+    "internal/collector/handler.go:30": "\tif err != nil {",
+    "internal/collector/handler.go:33": "\tif len(endpoints) == 0 {",
+    "internal/collector/handler.go:41": "\t\tRootCAs:    dialer.RootCAs(),",
+    "internal/collector/handler.go:42": "\t\tNow:        func() time.Time { return componentsdk.Now(ctx) },",
     "internal/collector/posture.go:118": "func ptr[T any](v T) *T {",
     "internal/collector/posture.go:119": "\treturn \u0026v",
     "internal/collector/posture.go:120": "}",
@@ -2391,5 +2391,99 @@
     "internal/collector/tls.go:470": "\t}",
     "internal/collector/tls.go:471": "\treturn result",
     "internal/collector/tls.go:472": "}"
-  }
+  },
+  "suites": [
+    {
+      "name": "tls",
+      "operations": [
+        "tls.handshake",
+        "tls.probe.tls10",
+        "tls.probe.tls11",
+        "tls.probe.tls12",
+        "tls.probe.tls13"
+      ],
+      "scenarios": 4,
+      "recordings": 1,
+      "waivers": [
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /diagnostics",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/0/assessment/issues",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/0/errors",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/1/assessment/issues",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/1/errors",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/2/assessment/issues",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/2/errors",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/3/assessment/issues",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/3/errors",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/4/assessment/issues",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/4/errors",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/5/assessment/issues",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        },
+        {
+          "check": "ignore",
+          "subject": "artifacts/tls.tls.json /endpoints/5/errors",
+          "reason": "Error text and issue lists describe what failed, so a fault changes them as it should, with no gap.",
+          "expires": "2027-12-10"
+        }
+      ]
+    }
+  ]
 }
