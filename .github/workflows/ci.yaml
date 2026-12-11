@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   collector:
-    uses: locktivity/epack/.github/workflows/collector-ci.yaml@c3645dde97dc12882bd8b4d636dd755f5d0ea7a4 # engineering-release_reuses_ci
+    uses: locktivity/epack/.github/workflows/collector-ci.yaml@857594923cda579c2c882daac051dbd5eb759a32 # engineering-release_reuses_ci
     with:
       name: tls
       profile-url: ${{ vars.EVIDENCE_PROFILE_URL }}
