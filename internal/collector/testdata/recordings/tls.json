@@ -1,6 +1,6 @@
 {
   "name": "tls",
-  "recorded_at": "2026-11-12T20:58:22Z",
+  "recorded_at": "2027-01-01T06:18:30Z",
   "collector": "tls",
   "collector_version": "record",
   "config": {
@@ -23,8 +23,8 @@
         "dns_names": [
           "modern.tls.example.com"
         ],
-        "not_before": "2026-10-22T13:40:29Z",
-        "not_after": "2027-01-20T13:40:28Z"
+        "not_before": "2026-12-11T21:26:34Z",
+        "not_after": "2027-03-11T21:26:33Z"
       }
     },
     {
@@ -35,8 +35,8 @@
         "dns_names": [
           "legacy.tls.example.com"
         ],
-        "not_before": "2026-10-22T13:41:02Z",
-        "not_after": "2027-01-20T13:41:01Z"
+        "not_before": "2026-12-11T21:25:53Z",
+        "not_after": "2027-03-11T21:25:52Z"
       }
     },
     {
@@ -47,8 +47,8 @@
         "dns_names": [
           "legacy-only.tls.example.com"
         ],
-        "not_before": "2026-10-22T13:41:35Z",
-        "not_after": "2027-01-20T13:41:34Z"
+        "not_before": "2026-12-11T21:25:18Z",
+        "not_after": "2027-03-11T21:25:17Z"
       }
     },
     {
@@ -72,8 +72,8 @@
         "dns_names": [
           "modern.tls.example.com"
         ],
-        "not_before": "2026-10-22T13:40:29Z",
-        "not_after": "2027-01-20T13:40:28Z"
+        "not_before": "2026-12-11T21:26:34Z",
+        "not_after": "2027-03-11T21:26:33Z"
       }
     },
     {
